@@ -1,6 +1,8 @@
 @echo off
 chcp 65001 >nul
 set "PATH=C:\Program Files\Git\cmd;C:\Program Files\Git\bin;C:\Program Files (x86)\Git\cmd;C:\Program Files (x86)\Git\bin;%PATH%"
+set "HOME=%USERPROFILE%"
+set GIT_SSH_COMMAND=ssh -i "%USERPROFILE%\.ssh\id_ed25519" -o UserKnownHostsFile="%USERPROFILE%\.ssh\known_hosts" -o StrictHostKeyChecking=accept-new
 cd /d "%~dp0"
 
 git --version >nul 2>&1
